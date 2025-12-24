@@ -1,18 +1,26 @@
-import React, { useEffect } from 'react';
+/*import React, { useEffect } from 'react';
 import { Dimensions, Image, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 
 const { width, height } = Dimensions.get('window');
 
-export default function SplashScreen() {
+export default function Splash() {
   const router = useRouter();
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace('/');
-    }, 2000); // Show for 2 seconds
+    const prepare = async () => {
+      // Keep native splash visible
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
-    return () => clearTimeout(timer);
+      // Hide native splash
+      await SplashScreen.hideAsync();
+
+      // Navigate
+      router.replace('/');
+    };
+
+    prepare();
   }, []);
 
   return (
@@ -26,6 +34,7 @@ export default function SplashScreen() {
   );
 }
 
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -38,4 +47,4 @@ const styles = StyleSheet.create({
     height: height * 0.8,
     resizeMode: 'contain',
   },
-});
+});*/

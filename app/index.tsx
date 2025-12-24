@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { BarcodeScanningResult, CameraType, CameraView, useCameraPermissions } from 'expo-camera';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as ScreenOrientation from 'expo-screen-orientation';
@@ -5,16 +6,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Animated,
   Dimensions,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
-  Animated,
   Vibration,
-  Platform
+  View
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -72,7 +72,7 @@ export default function BarcodeScannerScreen() {
   // Refs for multiple-frame confirmation
   const lastCodeRef = useRef<string | null>(null);
   const confirmationCountRef = useRef<number>(0);
-  const confirmationTimeoutRef = useRef<number | null>(null);
+  const confirmationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   // Animation refs
   const scanLineAnim = useRef(new Animated.Value(0)).current;
@@ -291,7 +291,7 @@ export default function BarcodeScannerScreen() {
       confirmationCountRef.current = 0;
       setScanConfirmationCount(0);
       setIsConfirmingScan(false);
-    }, timeoutDuration);
+    }, timeoutDuration) as unknown as NodeJS.Timeout;
     
     // Only proceed if we have enough consistent scans based on platform
     if (confirmationCountRef.current < CONFIRMATION_THRESHOLD) {
@@ -715,9 +715,7 @@ export default function BarcodeScannerScreen() {
                 Only 5-digit employee IDs accepted (00000-99999)
               </Text>
               <Text style={styles.deviceInfo}>
-                {API_CONFIG.IS_DEVELOPMENT 
-                  ? `Dev Mode: ${getApiUrl().replace('http://', '')} • ${Platform.OS}`
-                  : `Production • ${Platform.OS}`}
+                {`© Designed for IFI Digital Team by Nitesh's Team`}
               </Text>
             </View>
           </View>
@@ -819,9 +817,10 @@ const styles = StyleSheet.create({
   },
   instructionsContainer: {
     position: 'absolute',
-    bottom: 100,
+    bottom: 40,
     alignItems: 'center',
     width: '100%',
+    
   },
   instructionsText: {
     color: 'white',
@@ -829,10 +828,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
     backgroundColor: 'rgba(0,0,0,0.8)',
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 25,
     marginBottom: 8,
+    
   },
   instructionsSubText: {
     color: '#ddd',
@@ -1088,10 +1088,10 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   deviceInfo: {
-    fontSize: 11,
-    color: '#666',
+    fontSize: 12,
+    color: '#3846B5',
     textAlign: 'center',
-    fontFamily: 'monospace',
+    fontFamily: 'SeofuiUI-Regular',
     backgroundColor: '#f5f5f5',
     paddingHorizontal: 8,
     paddingVertical: 4,
